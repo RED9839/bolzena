@@ -6,6 +6,9 @@ Build/
 BuildDev/
 obj/
 *.csproj
+# 유니티가 만드는 csproj 가 아니라 손으로 쓴 시험 프로젝트(14주차) — 저장소에 둔다
+!Tools/PureTests/*.csproj
+Tools/PureTests/bin/
 *.slnx
 *.sln
 Captures/
