@@ -21,6 +21,11 @@ jobs:
       - name: dotnet test
         shell: pwsh
         run: dotnet test "bolzena-core/Tools~/DotnetTests/Bolzena.Core.DotnetTests.csproj" --logger "trx;LogFileName=engine-tests.trx" --logger "console;verbosity=minimal" --results-directory test-results
+      # 14주차 — bolzena-unity 쪽 AI Reject 회귀 테스트(PickRng · 연출 신호 분기). 유니티 없이 도는 작은 프로젝트(Tools/PureTests).
+      - name: dotnet test (unity pure)
+        if: always()
+        shell: pwsh
+        run: dotnet test "bolzena-unity/Tools/PureTests/Bolzena.Unity.PureTests.csproj" --logger "trx;LogFileName=unity-pure-tests.trx" --logger "console;verbosity=minimal" --results-directory test-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:
